@@ -48,8 +48,28 @@
     if (hinweisDanach) { hinweisDanach(); hinweisDanach = null; }
     clearInterval(uhrZeit); uhrZeit = null;
     if (id === 's-ende') { uhr(); uhrZeit = setInterval(uhr, 1000); }
+    namenEinpassen();
     window.scrollTo(0, 0);
   }
+  // Namen und Orte nie mitten im Wort trennen: Schrift verkleinern, bis alles in eine Zeile passt (Regel 32)
+  function grundgroesse(el) {
+    el.style.fontSize = '';
+    return parseFloat(getComputedStyle(el).fontSize);
+  }
+  function namenEinpassen() {
+    const schirm = document.querySelector('.schirm.aktiv');
+    if (!schirm) return;
+    // Alle Namen eines Passes gleich groß, alle Ortszeilen gleich groß (die Größe richtet sich nach dem längsten)
+    schirm.querySelectorAll('.pass').forEach(p => {
+      const namen = p.querySelectorAll('.feld-name'), orte = p.querySelectorAll('.feld-ort');
+      if (namen.length) { const g = grundgroesse(namen[0]); namen.forEach(grundgroesse); Einpassen.passeGleich(namen, { max: g, min: Math.min(11, g), zeilen: 1 }); }
+      if (orte.length) { const g = grundgroesse(orte[0]); orte.forEach(grundgroesse); Einpassen.passeGleich(orte, { max: g, min: 10, zeilen: 1 }); }
+    });
+    schirm.querySelectorAll('.a-name').forEach(el => { const g = grundgroesse(el); Einpassen.passe(el, { max: g, min: 14, zeilen: 2 }); });
+  }
+  let groesseZeit;
+  addEventListener('resize', () => { clearTimeout(groesseZeit); groesseZeit = setTimeout(namenEinpassen, 150); });
+  if (document.fonts) document.fonts.ready.then(() => namenEinpassen());
   function tief(id) {
     if (!(history.state && history.state.tief)) history.pushState({ tief: true }, '');
     zeige(id);

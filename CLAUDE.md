@@ -77,7 +77,7 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 19. Einreichungen gehen per Mail an Erics Gmail-Adresse. Sie steht im Quelltext nur rückwärts zerlegt (gegen Adress-Sammler), nie im Klartext und nie in Commits.
 20. Einreich-Seite spricht neutral (keine Anrede), Überschriften sind Wörter, keine Fragen.
 21. Probestation „Lehrerzimmer“ (Code T3PZ) nur für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
-22. Lange Namen werden mit deutscher Silbentrennung umbrochen (`hyphens: auto`), nie mitten im Wort ohne Strich.
+22. (Ersetzt durch Regel 32) Keine automatische Silbentrennung des Browsers mehr, Safari trennt ohne Wörterbuch irgendwo.
 23. Räume heißen wie an der Tür **Haus/Raum** (z. B. `3/105`, die Schule hat Haus 1, 2 und 3). Der Hinweis im Pass nennt das Haus extra („in Haus 3 im 1. Obergeschoss“). `npm run check` meldet Räume ohne Hausnummer und Emojis als Hinweis.
 24. Musikraum ist Erics Raum: 3/105, 1. OG, immer besetzt, Lösungswort „Takt“.
 25. Keine Emojis in Stationen (Name, Text, Antworten). Kommen welche mit, entfernt Claude sie beim Eintragen.
@@ -87,3 +87,4 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 29. Ab 9 Stationen zeigt der Ziel-Bildschirm drei Spalten, damit er am Infostand ohne Scrollen passt. Höchstens 24 Stationen (`npm run check`).
 30. Stationen ohne Raum bekommen einen ausgeschriebenen, kurzen Ort statt einer Nummer (z. B. „Haupteingang“), ohne „Raum“ davor. Keine Abkürzungen wie „HG“. Kurz halten, damit die Ortszeile im Pass einzeilig bleibt.
 31. Plakattitel nie mitten im Wort trennen: `titelEinpassen()` in `druck.html` sucht die größte Schrift bis 64 pt, bei der jedes Wort in eine Zeile passt (höchstens zwei Zeilen, Umbruch nur zwischen Wörtern oder nach Bindestrich).
+32. **Nirgends mitten im Wort trennen** (Eric: „sieht beschissen aus“). `einpassen.js` verkleinert die Schrift, bis jedes Wort in eine Zeile passt: Pass (Namen und Orte je einzeilig, alle Felder eines Passes gleich groß), Aufgabentitel (höchstens zwei Zeilen, nur zwischen Wörtern), Einreich-Vorschau, Plakate (alle Stationsplakate gleich groß) und Papierpass. CSS dazu: `overflow-wrap: normal; hyphens: manual`, Gitterspalten `minmax(0, 1fr)`. Die dreispaltige Zielansicht zeigt nur Stempel ohne Namen (der Name steht im Stempel). Geprüft bei 320, 360, 375, 430 px und in iPhone-Safari.

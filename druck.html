@@ -55,7 +55,7 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 .pf { padding: 2.5mm; display: flex; flex-direction: column; align-items: center; text-align: center; border-right: 1px dashed var(--linie); border-bottom: 1px dashed var(--linie); }
 .pf:nth-child(4n) { border-right: 0; }
 .pf-ring { width: 22mm; height: 22mm; border: 1.5px dashed var(--linie); border-radius: 50%; display: grid; place-items: center; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 700; font-size: 14pt; color: var(--linie); }
-.pf-name { font-weight: 700; font-size: 10.5pt; margin-top: 1.5mm; line-height: 1.15; }
+.pf-name { width: 100%; font-weight: 700; font-size: 10.5pt; margin-top: 1.5mm; line-height: 1.15; overflow-wrap: normal; hyphens: manual; }
 .pf-ort { font-size: 8.5pt; color: var(--leise); }
 .pf-antwort { margin-top: auto; width: 100%; border-bottom: 1px solid var(--tinte); height: 6mm; font-size: 7pt; color: var(--leise); text-align: left; }
 .papier-fuss { margin-top: 3mm; font-size: 9.5pt; color: var(--leise); text-align: center; }
@@ -88,10 +88,11 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 <div class="seiten" id="plakate"></div>
 <div class="seiten" id="papier" hidden></div>
 
-<script src="stationen.js?v=32"></script>
-<script src="logik.js?v=32"></script>
-<script src="stempel.js?v=32"></script>
-<script src="lib/qrcode.js?v=32"></script>
+<script src="stationen.js?v=39"></script>
+<script src="logik.js?v=39"></script>
+<script src="stempel.js?v=39"></script>
+<script src="einpassen.js?v=39"></script>
+<script src="lib/qrcode.js?v=39"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik, S = R.stationen;
@@ -159,32 +160,13 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
       : 'Alle QR-Codes führen zu dieser Adresse. Vor dem Drucken einmal mit dem Handy testen.';
   }
 
-  // Titel nie mitten im Wort trennen: größte Schrift (höchstens 64 pt), bei der jedes Wort in eine Zeile passt
-  // und der Titel höchstens zwei Zeilen hat. Umbrechen darf er nur zwischen Wörtern oder nach einem Bindestrich.
-  function wortZerrissen(el) {
-    if (el.scrollWidth > el.clientWidth + 1) return true;   // ein Wort ragt über den Rand
-    const t = el.firstChild;
-    if (!t || t.nodeType !== 3) return false;
-    const re = /[^\s-]+-?/g;
-    let m;
-    while ((m = re.exec(t.textContent))) {
-      const r = document.createRange();
-      r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
-      if (new Set([...r.getClientRects()].map(x => Math.round(x.top))).size > 1) return true;
-    }
-    return false;
-  }
-  function zeilen(el) {
-    const r = document.createRange(); r.selectNodeContents(el);
-    return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size;
-  }
+  // Titel nie mitten im Wort trennen: größte Schrift bis 64 pt, bei der jedes Wort in eine Zeile passt,
+  // höchstens zwei Zeilen, Umbruch nur zwischen Wörtern oder nach Bindestrich (einpassen.js, Regel 31)
   function titelEinpassen() {
-    document.querySelectorAll('.plakat .gross').forEach(el => {
-      if (!el.offsetParent) return;   // gerade unsichtbar (Papierpass offen): beim Zurückschalten messen
-      let pt = 64;
-      el.style.fontSize = pt + 'pt';
-      while (pt > 30 && (wortZerrissen(el) || zeilen(el) > 2)) { pt -= 2; el.style.fontSize = pt + 'pt'; }
-    });
+    // Startplakat für sich, alle Stationsplakate mit gleich großem Titel
+    document.querySelectorAll('.plakat.start .gross').forEach(el => Einpassen.passe(el, { max: 64, min: 30, zeilen: 2, schritt: 2, einheit: 'pt' }));
+    Einpassen.passeGleich(document.querySelectorAll('.plakat:not(.start) .gross'), { max: 64, min: 30, zeilen: 2, schritt: 2, einheit: 'pt' });
+    Einpassen.passeGleich(document.querySelectorAll('.pf-name'), { max: 10.5, min: 7, zeilen: 2, schritt: 0.5, einheit: 'pt' });
   }
 
   function alles() { plakate(); papier(); hinweis(); titelEinpassen(); }

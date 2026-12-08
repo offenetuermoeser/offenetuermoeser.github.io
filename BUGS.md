@@ -51,3 +51,5 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] E2 Neuer QR-Code zur Einreich-Seite (`qr/QR-Station-einreichen.png`), gegengelesen
 - [x] E3 Plakattitel wurden mitten im Wort getrennt (Kinderschminken, Schulsozialarbeit). Jetzt automatisch eingepasst
 - [ ] E4 (wichtig) Musikraum: Aufgabentext ist noch der Beispieltext vom Anfang („Trommel mit auf der Cajón“). Eric sagt, was dort wirklich passiert
+- [x] E5 (wichtig) Namen wurden mitten im Wort getrennt (App auf schmalen Handys, Safari ohne Trennstrich, Plakate). Jetzt überall eingepasst, siehe Regel 32. Dabei gefunden und behoben: Spalten im Pass wuchsen mit langen Wörtern über den Bildschirmrand
+- [x] E6 Test prüft die Skripte in index, einreichen und druck auf Syntaxfehler und dass alle App-Dateien im Offline-Speicher liegen

@@ -72,10 +72,10 @@ button, .knopf {
 .zahl { font-weight: 700; color: var(--stempel); white-space: nowrap; }
 .pass {
   margin: 0 var(--abstand-4); background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius);
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));   /* feste Spaltenbreite, lange Wörter werden kleiner statt breiter */
 }
 .feld {
-  display: grid; justify-items: center; align-content: start; gap: var(--abstand-1);
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: var(--abstand-1); min-width: 0;
   padding: var(--abstand-3) var(--abstand-2); text-align: center;
   border: 0; border-radius: 0; background: none; min-height: 0; font-weight: 400; color: inherit;
   border-bottom: 1px dashed var(--linie);
@@ -86,8 +86,9 @@ button, .knopf {
 .ring::before { content: ""; position: absolute; inset: 4px; border: 2px dashed var(--linie); border-radius: 50%; }
 .ring .stempel { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--stempel); }
 .ring span { font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 700; font-size: 20px; color: var(--linie); }
-.feld-name { font-weight: 700; line-height: 1.2; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
-.feld-ort { font-size: 14px; color: var(--leise); }
+/* Nie vom Browser im Wort trennen lassen; zu lange Namen verkleinert einpassen.js (Regel 32) */
+.feld-name { width: 100%; font-weight: 700; line-height: 1.2; overflow-wrap: normal; word-break: normal; -webkit-hyphens: manual; hyphens: manual; }
+.feld-ort { width: 100%; font-size: 14px; color: var(--leise); overflow-wrap: normal; -webkit-hyphens: manual; hyphens: manual; }
 .feld.gewaehlt .ring::before { border-color: var(--tinte); }
 
 .stempel { transform: rotate(var(--dreh, -8deg)); overflow: visible; }
@@ -129,7 +130,7 @@ button, .knopf {
 }
 .a-kopf { text-align: center; padding-bottom: var(--abstand-4); border-bottom: 1px dashed var(--linie); }
 .a-ort { font-size: 14px; color: var(--leise); letter-spacing: .06em; }
-.a-name { font-size: 28px; line-height: 1.15; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+.a-name { font-size: 28px; line-height: 1.15; overflow-wrap: normal; word-break: normal; -webkit-hyphens: manual; hyphens: manual; }
 .a-text { font-size: 18px; }
 .a-antworten { display: grid; gap: var(--abstand-3); }
 .antwort { font-size: 18px; padding: var(--abstand-2) var(--abstand-4); line-height: 1.25; }
@@ -164,13 +165,15 @@ button, .knopf {
 .pass.klein .feld { padding: var(--abstand-2); }
 .pass.klein .feld-ort { display: none; }
 /* Ab 9 Stationen drei Spalten, damit der Ziel-Bildschirm am Infostand auf einen Blick passt */
-.pass.drei { grid-template-columns: repeat(3, 1fr); }
+.pass.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pass.drei .feld { border-right: 1px dashed var(--linie); border-bottom: 1px dashed var(--linie); }
 .pass.drei .feld:nth-child(3n) { border-right: 0; }
 .pass.drei .feld:nth-child(3n+1):nth-last-child(-n+3),
 .pass.drei .feld:nth-child(3n+1):nth-last-child(-n+3) ~ .feld { border-bottom: 0; }
-.pass.drei .ring { width: 56px; height: 56px; }
-.pass.drei .feld-name { font-size: 14px; }
+/* Drei Spalten sind zu schmal für lange Namen; der Name steht ja im Stempel, darum hier nur Stempel, dafür größer */
+.pass.drei .feld { padding: var(--abstand-3) var(--abstand-1); }
+.pass.drei .ring { width: 76px; height: 76px; }
+.pass.drei .feld-name { display: none; }
 #ende-pass { animation: schweben 3s ease-in-out infinite; }
 @keyframes schweben { 50% { transform: rotate(-.6deg); } }
 .uhr { font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 26px; margin-top: var(--abstand-4); }

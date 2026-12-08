@@ -50,6 +50,6 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] E1 Umzug nach https://offenetuermoeser.github.io/ (Organisation offenetuermoeser), alte Adresse leitet weiter (auch Einreich-Link und Stationslinks), geprüft in Chromium und iPhone-Safari
 - [x] E2 Neuer QR-Code zur Einreich-Seite (`qr/QR-Station-einreichen.png`), gegengelesen
 - [x] E3 Plakattitel wurden mitten im Wort getrennt (Kinderschminken, Schulsozialarbeit). Jetzt automatisch eingepasst
-- [ ] E4 (wichtig) Musikraum: Aufgabentext ist noch der Beispieltext vom Anfang („Trommel mit auf der Cajón“). Eric sagt, was dort wirklich passiert
+- [x] E4 Musikraum: Aufgabe jetzt „Probier die Instrumente aus. Wie viele Saiten hat die Bassgitarre?“ (6 / 4 / 8, richtig 4)
 - [x] E5 (wichtig) Namen wurden mitten im Wort getrennt (App auf schmalen Handys, Safari ohne Trennstrich, Plakate). Jetzt überall eingepasst, siehe Regel 32. Dabei gefunden und behoben: Spalten im Pass wuchsen mit langen Wörtern über den Bildschirmrand
 - [x] E6 Test prüft die Skripte in index, einreichen und druck auf Syntaxfehler und dass alle App-Dateien im Offline-Speicher liegen

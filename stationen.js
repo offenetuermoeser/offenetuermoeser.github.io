@@ -20,9 +20,11 @@ window.RALLYE = {
   schule: 'Sekundarschule Möser',
   stempelRing: 'SEK MÖSER',   // unterer Text im Stempelring, kurz halten
   stationen: [
-    // Echt (Eric Winderlich, immer da)
-    { id: 'musik', code: 'M4TK', name: 'Musikraum', kurz: 'Musik', etage: '1. OG', raum: '3/105', typ: 'wort', loesung: 'Takt',
-      text: 'Trommel mit auf der Cajón. Danach verrät dir die Lehrkraft ein Lösungswort.' },
+    // Echt (Eric Winderlich). Offene Ausprobier-Station (Keyboards, Glockenspiele, Bongos, Bass, E-Gitarre, Gitarre),
+    // darum eine Frage, die ohne Anleitung geht und an ein Instrument heranführt.
+    { id: 'musik', code: 'M4TK', name: 'Musikraum', kurz: 'Musik', etage: '1. OG', raum: '3/105', typ: 'frage',
+      text: 'Probier die Instrumente aus. Wie viele Saiten hat die Bassgitarre?',
+      antworten: ['6', '4', '8'], richtig: 1 },
     // Eingereicht 30.11.2026 (Frau Schwaß, besetzt)
     // Emojis entfernt, „zeig uns“ zu „mach ein Foto“ (das Foto sieht niemand), 1.12.2026
     { id: 'kinderschminken', code: 'U93F', name: 'Kinderschminken', kurz: 'Schminken', etage: '1. OG', raum: '3/103', typ: 'foto',

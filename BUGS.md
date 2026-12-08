@@ -49,3 +49,5 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 
 - [x] E1 Umzug nach https://offenetuermoeser.github.io/ (Organisation offenetuermoeser), alte Adresse leitet weiter (auch Einreich-Link und Stationslinks), geprüft in Chromium und iPhone-Safari
 - [x] E2 Neuer QR-Code zur Einreich-Seite (`qr/QR-Station-einreichen.png`), gegengelesen
+- [x] E3 Plakattitel wurden mitten im Wort getrennt (Kinderschminken, Schulsozialarbeit). Jetzt automatisch eingepasst
+- [ ] E4 (wichtig) Musikraum: Aufgabentext ist noch der Beispieltext vom Anfang („Trommel mit auf der Cajón“). Eric sagt, was dort wirklich passiert

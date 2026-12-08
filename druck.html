@@ -32,7 +32,7 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 /* Plakate */
 .plakat { height: 100%; padding: 18mm 18mm 14mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .plakat .oben { font-size: 15pt; letter-spacing: .14em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
-.plakat .gross { font-size: 64pt; line-height: 1.02; font-weight: 700; margin: 6mm 0 2mm; overflow-wrap: anywhere; }
+.plakat .gross { width: 100%; font-size: 64pt; line-height: 1.05; font-weight: 700; margin: 6mm 0 2mm; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .plakat .ort { font-size: 24pt; color: var(--leise); }
 .plakat .qr { width: 110mm; height: 110mm; margin: 10mm 0 6mm; }
 .plakat .qr svg { width: 100%; height: 100%; display: block; }
@@ -88,10 +88,10 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 <div class="seiten" id="plakate"></div>
 <div class="seiten" id="papier" hidden></div>
 
-<script src="stationen.js?v=31"></script>
-<script src="logik.js?v=31"></script>
-<script src="stempel.js?v=31"></script>
-<script src="lib/qrcode.js?v=31"></script>
+<script src="stationen.js?v=32"></script>
+<script src="logik.js?v=32"></script>
+<script src="stempel.js?v=32"></script>
+<script src="lib/qrcode.js?v=32"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik, S = R.stationen;
@@ -159,15 +159,46 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
       : 'Alle QR-Codes führen zu dieser Adresse. Vor dem Drucken einmal mit dem Handy testen.';
   }
 
-  function alles() { plakate(); papier(); hinweis(); }
+  // Titel nie mitten im Wort trennen: größte Schrift (höchstens 64 pt), bei der jedes Wort in eine Zeile passt
+  // und der Titel höchstens zwei Zeilen hat. Umbrechen darf er nur zwischen Wörtern oder nach einem Bindestrich.
+  function wortZerrissen(el) {
+    if (el.scrollWidth > el.clientWidth + 1) return true;   // ein Wort ragt über den Rand
+    const t = el.firstChild;
+    if (!t || t.nodeType !== 3) return false;
+    const re = /[^\s-]+-?/g;
+    let m;
+    while ((m = re.exec(t.textContent))) {
+      const r = document.createRange();
+      r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
+      if (new Set([...r.getClientRects()].map(x => Math.round(x.top))).size > 1) return true;
+    }
+    return false;
+  }
+  function zeilen(el) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size;
+  }
+  function titelEinpassen() {
+    document.querySelectorAll('.plakat .gross').forEach(el => {
+      if (!el.offsetParent) return;   // gerade unsichtbar (Papierpass offen): beim Zurückschalten messen
+      let pt = 64;
+      el.style.fontSize = pt + 'pt';
+      while (pt > 30 && (wortZerrissen(el) || zeilen(el) > 2)) { pt -= 2; el.style.fontSize = pt + 'pt'; }
+    });
+  }
+
+  function alles() { plakate(); papier(); hinweis(); titelEinpassen(); }
   feld.addEventListener('input', () => { localStorage.setItem('rallye-druck-adresse', feld.value.trim()); alles(); });
   document.querySelectorAll('[data-zeige]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-zeige]').forEach(x => x.classList.toggle('an', x === b));
     document.getElementById('plakate').hidden = b.dataset.zeige !== 'plakate';
     document.getElementById('papier').hidden = b.dataset.zeige !== 'papier';
+    titelEinpassen();
   }));
   document.getElementById('drucken').addEventListener('click', () => print());
   alles();
+  // Erst wenn die Schriften geladen sind, stimmen die Maße
+  if (document.fonts) document.fonts.ready.then(titelEinpassen);
 })();
 </script>
 </body>

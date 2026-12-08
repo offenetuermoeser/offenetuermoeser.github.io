@@ -86,3 +86,4 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 28. Mehrere Tabs dürfen sich nie Stempel überschreiben: vor jedem Stempel den Stand aus dem Speicher neu lesen, andere Tabs über das `storage`-Ereignis mitziehen.
 29. Ab 9 Stationen zeigt der Ziel-Bildschirm drei Spalten, damit er am Infostand ohne Scrollen passt. Höchstens 24 Stationen (`npm run check`).
 30. Stationen ohne Raum bekommen einen ausgeschriebenen, kurzen Ort statt einer Nummer (z. B. „Haupteingang“), ohne „Raum“ davor. Keine Abkürzungen wie „HG“. Kurz halten, damit die Ortszeile im Pass einzeilig bleibt.
+31. Plakattitel nie mitten im Wort trennen: `titelEinpassen()` in `druck.html` sucht die größte Schrift bis 64 pt, bei der jedes Wort in eine Zeile passt (höchstens zwei Zeilen, Umbruch nur zwischen Wörtern oder nach Bindestrich).

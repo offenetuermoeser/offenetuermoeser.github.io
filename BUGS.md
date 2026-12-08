@@ -53,3 +53,5 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] E4 Musikraum: Aufgabe jetzt „Probier die Instrumente aus. Wie viele Saiten hat die Bassgitarre?“ (6 / 4 / 8, richtig 4)
 - [x] E5 (wichtig) Namen wurden mitten im Wort getrennt (App auf schmalen Handys, Safari ohne Trennstrich, Plakate). Jetzt überall eingepasst, siehe Regel 32. Dabei gefunden und behoben: Spalten im Pass wuchsen mit langen Wörtern über den Bildschirmrand
 - [x] E6 Test prüft die Skripte in index, einreichen und druck auf Syntaxfehler und dass alle App-Dateien im Offline-Speicher liegen
+- [x] E7 Probestation Lehrerzimmer entfernt, 8 Stationen
+- [x] E8 (wichtig) Uhr auf dem Ziel-Bildschirm lag auf kleinen Handys unter der unteren Leiste. Jetzt oben unter dem Hinweis

@@ -49,9 +49,5 @@ window.RALLYE = {
     { id: 'schumacher-9c', code: '6M55', name: 'Englisch', kurz: 'Englisch', etage: '1. OG', raum: '1/203', typ: 'frage',
       text: 'What is "Weihnachten" in English?',
       antworten: ['Christmas', 'Chisnight', 'Xmas'], richtig: 0 },
-    // Probestation für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
-    { id: 'lehrerzimmer', code: 'T3PZ', name: 'Lehrerzimmer', kurz: 'Kollegium', etage: 'EG', raum: '', typ: 'frage',
-      text: 'Wo bist du gerade?',
-      antworten: ['In der Dienstberatung', 'Im Urlaub', 'Auf dem Mond'], richtig: 0 },
   ],
 };

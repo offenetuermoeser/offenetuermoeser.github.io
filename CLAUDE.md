@@ -69,14 +69,14 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 11. Muss komplett offline laufen, sobald sie einmal geöffnet wurde. Fortschritt übersteht Schließen des Browsers.
 12. Gestaltung „Stempelpass“ (Entwurf A), Werte siehe Abschnitt Gestaltung.
 13. Falsche Antwort bei Auswahlfragen: 3 Sekunden Pause, dann wieder wählbar. Kein Punktabzug, keine Punkte überhaupt.
-14. Ziel-Bildschirm zeigt eine laufende Uhr, damit am Infostand kein Bildschirmfoto durchgeht.
+14. Ziel-Bildschirm zeigt eine laufende Uhr, damit am Infostand kein Bildschirmfoto durchgeht. Sie steht oben direkt unter dem Hinweis, damit sie auch auf kleinen Handys ohne Scrollen zu sehen ist.
 15. Jede Station hat zusätzlich zum QR-Code einen Code zum Eintippen (4 Zeichen ohne 0, O, 1, I, L). Codes nach dem Drucken nie mehr ändern.
 16. Fotos werden nirgends gespeichert. „Foto behalten“ teilt das Bild ins Fotoalbum (Teilen-Menü) bzw. lädt es herunter.
 17. Löschen des Passes nur im Info-Blatt mit zweitem Tippen zur Bestätigung.
 18. Stationen reichen **alle Lehrkräfte** selbst über `einreichen.html` ein (keine Bearbeiten-Seite, nur Einreichen; eingetragen wird weiter von Claude in `stationen.js`, Regel 9 gilt).
 19. Einreichungen gehen per Mail an Erics Gmail-Adresse. Sie steht im Quelltext nur rückwärts zerlegt (gegen Adress-Sammler), nie im Klartext und nie in Commits.
 20. Einreich-Seite spricht neutral (keine Anrede), Überschriften sind Wörter, keine Fragen.
-21. Probestation „Lehrerzimmer“ (Code T3PZ) nur für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
+21. Probestation „Lehrerzimmer“ (Code T3PZ) war nur für die Dienstberatung, seit 8.12.2026 entfernt. Der Code T3PZ zeigt jetzt „Diesen Code gibt es nicht“.
 22. (Ersetzt durch Regel 32) Keine automatische Silbentrennung des Browsers mehr, Safari trennt ohne Wörterbuch irgendwo.
 23. Räume heißen wie an der Tür **Haus/Raum** (z. B. `3/105`, die Schule hat Haus 1, 2 und 3). Der Hinweis im Pass nennt das Haus extra („in Haus 3 im 1. Obergeschoss“). `npm run check` meldet Räume ohne Hausnummer und Emojis als Hinweis.
 24. Musikraum ist Erics Raum: 3/105, 1. OG. Offene Ausprobier-Station (Instrumente in E-Moll, Instrumentenkarten, siehe Chat „Tag der offenen Tür Musikraum-Station“). Rallye-Aufgabe: Auswahlfrage „Wie viele Saiten hat die Bassgitarre?“ (6 / 4 / 8, richtig 4), kein Lösungswort mehr.

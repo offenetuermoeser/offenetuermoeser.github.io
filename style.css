@@ -176,7 +176,8 @@ button, .knopf {
 .pass.drei .feld-name { display: none; }
 #ende-pass { animation: schweben 3s ease-in-out infinite; }
 @keyframes schweben { 50% { transform: rotate(-.6deg); } }
-.uhr { font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 26px; margin-top: var(--abstand-4); }
+/* Uhr oben unter dem Hinweis: auf jedem Handy ohne Scrollen sichtbar (zeigt am Infostand, dass es kein Bildschirmfoto ist) */
+.uhr { font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 26px; line-height: 1.1; }
 
 /* Info-Blatt */
 .blatt {

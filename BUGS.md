@@ -44,3 +44,8 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] D12 Kaffee und Süßes (Frau Scheller, 3/Mensa) und Werkenraum (Herr Minke, 1/109) eingetragen
 - [x] D13 Station von Herrn Schumacher (1/203, Englisch) eingetragen. Abgleich mit Erics Postfach (8.12.): alle 7 Einreichungen sind drin
 - [x] D14 Schumacher heißt im Pass „Englisch“ (Name war zu lang). Offen bei Herrn Schumacher: „Xmas“ ist auch richtig, zählt aber als falsch; Stempelwort jetzt auch „Englisch“
+
+## Block E: Eigene Adresse
+
+- [x] E1 Umzug nach https://offenetuermoeser.github.io/ (Organisation offenetuermoeser), alte Adresse leitet weiter (auch Einreich-Link und Stationslinks), geprüft in Chromium und iPhone-Safari
+- [x] E2 Neuer QR-Code zur Einreich-Seite (`qr/QR-Station-einreichen.png`), gegengelesen

@@ -25,7 +25,8 @@ Ablauf: QR-Code am Eingang öffnet die Rallye, alles wird beim ersten Öffnen ge
 
 Reines HTML, CSS und JavaScript ohne Build, als PWA. Kein Server, keine Konten.
 
-**Online:** https://ericwinderlich.github.io/offenetuermoeser.github.io/ (öffentliches Repo `ericwinderlich/offenetuermoeser.github.io`, GitHub Pages aus `main`, lokal Zweig `app-stempelpass` → `git push origin app-stempelpass:main`). Commits nur mit der anonymen GitHub-Adresse `107134242+ericwinderlich@users.noreply.github.com` (in `.git/config` gesetzt), nie mit der privaten.
+**Online:** https://offenetuermoeser.github.io/ (Organisation `offenetuermoeser`, öffentliches Repo `offenetuermoeser/offenetuermoeser.github.io`, GitHub Pages aus `main`). Lokal Zweig `app-stempelpass` → `git push origin app-stempelpass:main`. Commits nur mit der anonymen GitHub-Adresse `107134242+ericwinderlich@users.noreply.github.com` (in `.git/config` gesetzt), nie mit der privaten.
+**Alte Adresse** https://ericwinderlich.github.io/offenetuermoeser.github.io/ (Remote `alt`, Repo `ericwinderlich/offenetuermoeser.github.io`) enthält seit 8.12.2026 nur Weiterleitungen: jede Seite und jeder Stationslink (`#s=CODE`) springt zur gleichen Stelle unter der neuen Adresse, ein dortiger Service Worker räumt den alten Offline-Speicher ab. Nicht mehr hineinpushen.
 
 | Datei | Inhalt |
 |---|---|

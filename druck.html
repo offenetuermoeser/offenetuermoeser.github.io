@@ -58,6 +58,9 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 .pf-name { width: 100%; font-weight: 700; font-size: 10.5pt; margin-top: 1.5mm; line-height: 1.15; overflow-wrap: normal; hyphens: manual; }
 .pf-ort { font-size: 8.5pt; color: var(--leise); }
 .pf-antwort { margin-top: auto; width: 100%; border-bottom: 1px solid var(--tinte); height: 6mm; font-size: 7pt; color: var(--leise); text-align: left; }
+/* Ab 9 Stationen drei Reihen: kleinere Ringe, sonst ragt der Pass über die halbe Seite */
+.papier.eng .pf { padding: 1.5mm 2mm; }
+.papier.eng .pf-ring { width: 15mm; height: 15mm; font-size: 11pt; }
 .papier-fuss { margin-top: 3mm; font-size: 9.5pt; color: var(--leise); text-align: center; }
 
 @page { size: A4; margin: 0; }
@@ -88,11 +91,11 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 <div class="seiten" id="plakate"></div>
 <div class="seiten" id="papier" hidden></div>
 
-<script src="stationen.js?v=46"></script>
-<script src="logik.js?v=46"></script>
-<script src="stempel.js?v=46"></script>
-<script src="einpassen.js?v=46"></script>
-<script src="lib/qrcode.js?v=46"></script>
+<script src="stationen.js?v=48"></script>
+<script src="logik.js?v=48"></script>
+<script src="stempel.js?v=48"></script>
+<script src="einpassen.js?v=48"></script>
+<script src="lib/qrcode.js?v=48"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik, S = R.stationen;
@@ -143,13 +146,13 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
   }
 
   function papier() {
-    const pass = `<div class="papier">
+    const pass = `<div class="papier${S.length > 8 ? ' eng' : ''}">
       <div class="papier-kopf"><h2>${esc(R.titel)}: Stempelpass</h2><span>${esc(R.schule)}</span></div>
       <div class="papier-felder">${S.map((s, i) => `<div class="pf">
         <div class="pf-ring">${i + 1}</div>
         <div class="pf-name">${esc(s.name)}</div><div class="pf-ort">${L.ort(s) === s.name ? '&nbsp;' : esc(L.ort(s))}</div>
         <div class="pf-antwort">${s.typ === 'foto' ? '' : 'Antwort'}</div></div>`).join('')}</div>
-      <p class="papier-fuss">An jeder Station bekommst du nach der Aufgabe einen Stempel. Mit allen Stempeln zum Infostand.</p>
+      <p class="papier-fuss">An jeder Station bekommst du nach der Aufgabe einen Stempel. Mit allen Stempeln ins Sekretariat in Haus 1.</p>
     </div>`;
     document.getElementById('papier').innerHTML = `<div class="seite">${pass}${pass}</div>`;
   }

@@ -64,6 +64,11 @@ button, .knopf {
 .start-stempel .stempel { width: 100%; height: 100%; }
 .start-text { max-width: 30ch; margin: 0 auto; padding: 0 var(--abstand-5); }
 #s-start .leiste { width: 100%; }
+/* Kleine Handys (iPhone SE und ähnlich): Stempel und Abstände wachsen mit der Höhe, damit der Text über der Leiste ganz zu sehen ist */
+@media (max-height: 760px) {
+  .start-oben { margin-top: clamp(var(--abstand-4), 6dvh - 8px, 96px); }
+  .start-stempel { width: clamp(96px, 30dvh - 80px, 168px); height: clamp(96px, 30dvh - 80px, 168px); margin: clamp(var(--abstand-3), 4dvh - 8px, var(--abstand-6)) auto; }
+}
 .bereit { font-size: 14px; color: var(--leise); padding: 0 var(--abstand-5); min-height: 1.45em; }
 
 /* Stempelpass */
@@ -164,7 +169,7 @@ button, .knopf {
 .pass.klein .ring { width: 66px; height: 66px; }
 .pass.klein .feld { padding: var(--abstand-2); }
 .pass.klein .feld-ort { display: none; }
-/* Ab 9 Stationen drei Spalten, damit der Ziel-Bildschirm am Infostand auf einen Blick passt */
+/* Ab 9 Stationen drei Spalten, damit der Ziel-Bildschirm im Sekretariat auf einen Blick passt */
 .pass.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pass.drei .feld { border-right: 1px dashed var(--linie); border-bottom: 1px dashed var(--linie); }
 .pass.drei .feld:nth-child(3n) { border-right: 0; }
@@ -176,7 +181,7 @@ button, .knopf {
 .pass.drei .feld-name { display: none; }
 #ende-pass { animation: schweben 3s ease-in-out infinite; }
 @keyframes schweben { 50% { transform: rotate(-.6deg); } }
-/* Uhr oben unter dem Hinweis: auf jedem Handy ohne Scrollen sichtbar (zeigt am Infostand, dass es kein Bildschirmfoto ist) */
+/* Uhr oben unter dem Hinweis: auf jedem Handy ohne Scrollen sichtbar (zeigt im Sekretariat, dass es kein Bildschirmfoto ist) */
 .uhr { font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 26px; line-height: 1.1; }
 
 /* Info-Blatt */

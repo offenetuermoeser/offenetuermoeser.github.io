@@ -19,7 +19,7 @@
 
 Rallye durch das Schulgebäude der Sekundarschule Möser am Tag der offenen Tür, ähnlich wie Actionbound, aber als Web-App ohne Installation. Mehrere hundert Besucher (vor allem Kinder der 4. Klasse mit ihren Eltern) machen freiwillig mit, jeweils auf dem eigenen Handy. Hauptgerät: Handy hochkant, iPhone und Android. Anrede: „du“ (an das Kind).
 
-Ablauf: QR-Code am Eingang öffnet die Rallye, alles wird beim ersten Öffnen geladen, danach läuft sie ohne Internet. An jeder Station hängt ein QR-Code, der die Aufgabe der Station öffnet. Am Ende zeigt man den Abschluss-Bildschirm am Infostand vor.
+Ablauf: QR-Code am Eingang öffnet die Rallye, alles wird beim ersten Öffnen geladen, danach läuft sie ohne Internet. An jeder Station hängt ein QR-Code, der die Aufgabe der Station öffnet. Am Ende zeigt man den Abschluss-Bildschirm im Sekretariat (Haus 1) vor und bekommt eine Belohnung.
 
 ## Architektur
 
@@ -69,7 +69,7 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 11. Muss komplett offline laufen, sobald sie einmal geöffnet wurde. Fortschritt übersteht Schließen des Browsers.
 12. Gestaltung „Stempelpass“ (Entwurf A), Werte siehe Abschnitt Gestaltung.
 13. Falsche Antwort bei Auswahlfragen: 3 Sekunden Pause, dann wieder wählbar. Kein Punktabzug, keine Punkte überhaupt.
-14. Ziel-Bildschirm zeigt eine laufende Uhr, damit am Infostand kein Bildschirmfoto durchgeht. Sie steht oben direkt unter dem Hinweis, damit sie auch auf kleinen Handys ohne Scrollen zu sehen ist.
+14. Ziel-Bildschirm zeigt eine laufende Uhr, damit im Sekretariat kein Bildschirmfoto durchgeht. Sie steht oben direkt unter dem Hinweis, damit sie auch auf kleinen Handys ohne Scrollen zu sehen ist.
 15. Jede Station hat zusätzlich zum QR-Code einen Code zum Eintippen (4 Zeichen ohne 0, O, 1, I, L). Codes nach dem Drucken nie mehr ändern.
 16. Fotos werden nirgends gespeichert. „Foto behalten“ teilt das Bild ins Fotoalbum (Teilen-Menü) bzw. lädt es herunter.
 17. Löschen des Passes nur im Info-Blatt mit zweitem Tippen zur Bestätigung.
@@ -84,8 +84,9 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 26. Ob eine Aufgabe nur vor Ort lösbar ist (Regel 7), ist eine Empfehlung. Die Aufgabe selbst entscheidet die Lehrkraft der Station, Claude ändert sie nicht inhaltlich (Beispiel: „Paris“ bei Französisch bleibt).
 27. Beim Lösungswort zählen Zahlwort und Ziffer gleich („drei“ = „3“, null bis zwölf), zusätzlich zu Groß/klein, Leerzeichen und Umlauten.
 28. Mehrere Tabs dürfen sich nie Stempel überschreiben: vor jedem Stempel den Stand aus dem Speicher neu lesen, andere Tabs über das `storage`-Ereignis mitziehen.
-29. Ab 9 Stationen zeigt der Ziel-Bildschirm drei Spalten, damit er am Infostand ohne Scrollen passt. Höchstens 24 Stationen (`npm run check`).
+29. Ab 9 Stationen zeigt der Ziel-Bildschirm drei Spalten, damit er im Sekretariat ohne Scrollen passt. Höchstens 24 Stationen (`npm run check`).
 30. Stationen ohne Raum bekommen einen ausgeschriebenen, kurzen Ort statt einer Nummer (z. B. „Haupteingang“), ohne „Raum“ davor. Keine Abkürzungen wie „HG“. Kurz halten, damit die Ortszeile im Pass einzeilig bleibt.
 31. Plakattitel nie mitten im Wort trennen: `titelEinpassen()` in `druck.html` sucht die größte Schrift bis 64 pt, bei der jedes Wort in eine Zeile passt (höchstens zwei Zeilen, Umbruch nur zwischen Wörtern oder nach Bindestrich).
 32. **Nirgends mitten im Wort trennen** (Eric: „sieht beschissen aus“). `einpassen.js` verkleinert die Schrift, bis jedes Wort in eine Zeile passt: Pass (Namen und Orte je einzeilig, alle Felder eines Passes gleich groß), Aufgabentitel (höchstens zwei Zeilen, nur zwischen Wörtern), Einreich-Vorschau, Plakate (alle Stationsplakate gleich groß) und Papierpass. CSS dazu: `overflow-wrap: normal; hyphens: manual`, Gitterspalten `minmax(0, 1fr)`. Die dreispaltige Zielansicht zeigt nur Stempel ohne Namen (der Name steht im Stempel). Geprüft bei 320, 360, 375, 430 px und in iPhone-Safari.
 33. Neue Stationen nach dem Drucken immer **hinten anhängen**, nie dazwischen: so bleiben Nummern und Codes der gedruckten Plakate gleich. Einzelne Plakate: `druck.html?nur=CODE,CODE&adresse=https://offenetuermoeser.github.io/`, als PDF mit Chrome headless (`--print-to-pdf`).
+34. Belohnung gibt es im **Sekretariat in Haus 1** (seit 9.12.2026, vorher „Infostand“). Raumnummer unbekannt, darum nur „Sekretariat in Haus 1“. Was die Überraschung ist, steht nirgends (Eric). Texte: Startseite, Ziel-Bildschirm, Info-Blatt, Papierpass. Der Starttext ist dadurch länger: auf niedrigen Handys (bis 760 px Höhe) wachsen Stempel und Abstände mit der Höhe, damit nichts unter der Leiste verschwindet (geprüft 320×568 bis 390×844). Papierpass ab 9 Stationen mit kleineren Ringen (Klasse `eng`), damit zwei Pässe auf eine A4-Seite passen.

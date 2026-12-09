@@ -57,3 +57,4 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] E8 (wichtig) Uhr auf dem Ziel-Bildschirm lag auf kleinen Handys unter der unteren Leiste. Jetzt oben unter dem Hinweis
 - [x] E9 Nachzügler am 9.12. früh: Wochenplanarbeit (Frau Bens, 1/202, Name gekürzt von „Arbeit im Englisch- und Ethikunterricht“) und Karaoke Theater (Frau Nobbe, Frau Wolff, 3/107, nur 15 bis 18 Uhr) als Station 9 und 10 hinten angehängt, Codes 1 bis 8 unverändert
 - [x] E10 Druckseite: `?nur=CODE,CODE` druckt nur einzelne Stationsplakate, `?adresse=` setzt die Adresse der QR-Codes. PDF der zwei Nachzügler in `druck-pdf/`
+- [x] E11 Stempel von Station 9: „Wochenplan“ statt „Arbeit“

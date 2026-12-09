@@ -57,5 +57,9 @@ window.RALLYE = {
     { id: 'karaoke', code: 'MH5P', name: 'Karaoke Theater', kurz: 'Karaoke', etage: '1. OG', raum: '3/107', typ: 'frage',
       text: 'Was macht man bei Karaoke?',
       antworten: ['Bei Liedtexten mit singen.', 'Sich am Kopf kratzen.', 'Ein asiatisches Gericht essen.'], richtig: 0 },
+    // Eingereicht 9.12.2026 (Frau Bußmann, Frau Harms, besetzt). Smiley „:)“ am Ende entfernt (Regel 25).
+    { id: 'kreativecke', code: '3D8R', name: 'Kreativecke', kurz: 'Kreativecke', etage: '1. OG', raum: '3/101', typ: 'frage',
+      text: 'Du hast ein kreatives Schmuckstück gestaltet. Wie heißt diese Kunsttechnik?',
+      antworten: ['Makronen', 'Macrame', 'Mascarpone'], richtig: 1 },
   ],
 };

@@ -49,5 +49,13 @@ window.RALLYE = {
     { id: 'schumacher-9c', code: '6M55', name: 'Englisch', kurz: 'Englisch', etage: '1. OG', raum: '1/203', typ: 'frage',
       text: 'What is "Weihnachten" in English?',
       antworten: ['Christmas', 'Chisnight', 'Xmas'], richtig: 0 },
+    // Eingereicht 9.12.2026 früh (Frau Bens, nicht besetzt). Name „Arbeit im Englisch- und Ethikunterricht“ zu lang für Pass und Plakat, gekürzt auf „Wochenplanarbeit“.
+    { id: 'wochenplan', code: '8XN9', name: 'Wochenplanarbeit', kurz: 'Arbeit', etage: '1. OG', raum: '1/202', typ: 'frage',
+      text: 'Welchen Vorteil bietet die Arbeit mit Wochenplänen?',
+      antworten: ['Gegenseitige Hilfe nicht möglich', 'Ohne Lehrerunterstützung', 'Förderung der Selbstständigkeit'], richtig: 2 },
+    // Eingereicht 9.12.2026 früh (Frau Nobbe, Frau Wolff, besetzt). Bemerkung: von 15 bis 18 Uhr.
+    { id: 'karaoke', code: 'MH5P', name: 'Karaoke Theater', kurz: 'Karaoke', etage: '1. OG', raum: '3/107', typ: 'frage',
+      text: 'Was macht man bei Karaoke?',
+      antworten: ['Bei Liedtexten mit singen.', 'Sich am Kopf kratzen.', 'Ein asiatisches Gericht essen.'], richtig: 0 },
   ],
 };

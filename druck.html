@@ -27,7 +27,7 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 /* A4-Seiten */
 .seiten { padding: 24px 0 48px; display: grid; justify-items: center; gap: 24px; }
 .seite { width: 210mm; height: 297mm; background: #fff; overflow: hidden; position: relative; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
-[hidden] { display: none !important; }
+[hidden], .seite.aus { display: none !important; }
 
 /* Plakate */
 .plakat { height: 100%; padding: 18mm 18mm 14mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -88,11 +88,11 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 <div class="seiten" id="plakate"></div>
 <div class="seiten" id="papier" hidden></div>
 
-<script src="stationen.js?v=42"></script>
-<script src="logik.js?v=42"></script>
-<script src="stempel.js?v=42"></script>
-<script src="einpassen.js?v=42"></script>
-<script src="lib/qrcode.js?v=42"></script>
+<script src="stationen.js?v=43"></script>
+<script src="logik.js?v=43"></script>
+<script src="stempel.js?v=43"></script>
+<script src="einpassen.js?v=43"></script>
+<script src="lib/qrcode.js?v=43"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik, S = R.stationen;
@@ -102,7 +102,10 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
 
   // Vorgabe: der Ordner, in dem diese Seite liegt
   const vorgabe = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-  feld.value = localStorage.getItem('rallye-druck-adresse') || vorgabe;
+  // ?adresse=… setzt die Adresse in den QR-Codes, ?nur=CODE,CODE zeigt nur diese Stationsplakate (für Nachzügler)
+  const such = new URLSearchParams(location.search);
+  const nur = (such.get('nur') || '').toUpperCase().split(',').map(t => t.trim()).filter(Boolean);
+  feld.value = such.get('adresse') || localStorage.getItem('rallye-druck-adresse') || vorgabe;
 
   function qr(text) {
     const q = qrcode(0, 'M');
@@ -126,7 +129,7 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
       <p class="anleitung">Scanne den Code mit der Kamera deines Handys. Du brauchst keine App und keine Anmeldung.</p>
       <div class="fuss">${S.length} Stationen im ganzen Schulhaus. Die Reihenfolge ist egal.</div>
     </div></div>`;
-    const stationen = S.map((s, i) => `<div class="seite"><div class="plakat">
+    const stationen = S.map((s, i) => `<div class="seite${nur.length && !nur.includes(s.code) ? ' aus' : ''}"><div class="plakat">
       <div class="oben">Station ${i + 1}</div>
       <div class="gross">${esc(s.name)}</div>
       <div class="ort">${L.ort(s) === s.name ? '&nbsp;' : esc(L.ort(s))}</div>
@@ -135,7 +138,8 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
       <div class="code">Code zum Eintippen<b>${esc(s.code)}</b></div>
       <div class="fuss">${esc(R.titel)} · ${esc(R.schule)}</div>
     </div></div>`).join('');
-    document.getElementById('plakate').innerHTML = start + stationen;
+    // Mit ?nur= kein Startplakat, nur die gewählten Stationen (Nummern bleiben wie im Pass)
+    document.getElementById('plakate').innerHTML = (nur.length ? start.replace('<div class="seite">', '<div class="seite aus">') : start) + stationen;
   }
 
   function papier() {
@@ -163,6 +167,12 @@ body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andi
   // Titel nie mitten im Wort trennen: größte Schrift bis 64 pt, bei der jedes Wort in eine Zeile passt,
   // höchstens zwei Zeilen, Umbruch nur zwischen Wörtern oder nach Bindestrich (einpassen.js, Regel 31)
   function titelEinpassen() {
+    const aus = [...document.querySelectorAll('#plakate .seite.aus')];
+    aus.forEach(el => el.classList.remove('aus'));
+    titelMessen();
+    aus.forEach(el => el.classList.add('aus'));
+  }
+  function titelMessen() {
     // Startplakat für sich, alle Stationsplakate mit gleich großem Titel
     document.querySelectorAll('.plakat.start .gross').forEach(el => Einpassen.passe(el, { max: 64, min: 30, zeilen: 2, schritt: 2, einheit: 'pt' }));
     Einpassen.passeGleich(document.querySelectorAll('.plakat:not(.start) .gross'), { max: 64, min: 30, zeilen: 2, schritt: 2, einheit: 'pt' });

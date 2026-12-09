@@ -79,7 +79,7 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 21. Probestation „Lehrerzimmer“ (Code T3PZ) war nur für die Dienstberatung, seit 8.12.2026 entfernt. Der Code T3PZ zeigt jetzt „Diesen Code gibt es nicht“.
 22. (Ersetzt durch Regel 32) Keine automatische Silbentrennung des Browsers mehr, Safari trennt ohne Wörterbuch irgendwo.
 23. Räume heißen wie an der Tür **Haus/Raum** (z. B. `3/105`, die Schule hat Haus 1, 2 und 3). Der Hinweis im Pass nennt das Haus extra („in Haus 3 im 1. Obergeschoss“). `npm run check` meldet Räume ohne Hausnummer und Emojis als Hinweis.
-24. Musikraum ist Erics Raum: 3/105, 1. OG. Offene Ausprobier-Station (Instrumente in E-Moll, Instrumentenkarten, siehe Chat „Tag der offenen Tür Musikraum-Station“). Rallye-Aufgabe: Auswahlfrage „Wie viele Saiten hat die Bassgitarre?“ (6 / 4 / 8, richtig 4), kein Lösungswort mehr.
+24. Musikraum ist Erics Raum: 3/105, 1. OG. Offene Ausprobier-Station (Instrumente in E-Moll, Instrumentenkarten, siehe Chat „Tag der offenen Tür Musikraum-Station“). Rallye-Aufgabe: Auswahlfrage „Wie viele Saiten hat die Gitarre?“ (4 / 6 / 8, richtig 6). Seit 9.12.2026, vorher Bassgitarre (ist kaputt).
 25. Keine Emojis in Stationen (Name, Text, Antworten). Kommen welche mit, entfernt Claude sie beim Eintragen.
 26. Ob eine Aufgabe nur vor Ort lösbar ist (Regel 7), ist eine Empfehlung. Die Aufgabe selbst entscheidet die Lehrkraft der Station, Claude ändert sie nicht inhaltlich (Beispiel: „Paris“ bei Französisch bleibt).
 27. Beim Lösungswort zählen Zahlwort und Ziffer gleich („drei“ = „3“, null bis zwölf), zusätzlich zu Groß/klein, Leerzeichen und Umlauten.

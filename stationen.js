@@ -49,8 +49,8 @@ window.RALLYE = {
     { id: 'schumacher-9c', code: '6M55', name: 'Englisch', kurz: 'Englisch', etage: '1. OG', raum: '1/203', typ: 'frage',
       text: 'What is "Weihnachten" in English?',
       antworten: ['Christmas', 'Chisnight', 'Xmas'], richtig: 0 },
-    // Eingereicht 9.12.2026 früh (Frau Bens, nicht besetzt). Name „Arbeit im Englisch- und Ethikunterricht“ zu lang für Pass und Plakat, gekürzt auf „Wochenplanarbeit“, Stempel „Wochenplan“ statt „Arbeit“ (Eric).
-    { id: 'wochenplan', code: '8XN9', name: 'Wochenplanarbeit', kurz: 'Wochenplan', etage: '1. OG', raum: '1/202', typ: 'frage',
+    // Eingereicht 9.12.2026 früh (Frau Bens, nicht besetzt). Name „Arbeit im Englisch- und Ethikunterricht“ zu lang für Pass und Plakat, mit Frau Bens abgesprochen: „Englisch & Ethik“. Stempel „Wochenplan“ statt „Arbeit“ (Eric).
+    { id: 'wochenplan', code: '8XN9', name: 'Englisch & Ethik', kurz: 'Wochenplan', etage: '1. OG', raum: '1/202', typ: 'frage',
       text: 'Welchen Vorteil bietet die Arbeit mit Wochenplänen?',
       antworten: ['Gegenseitige Hilfe nicht möglich', 'Ohne Lehrerunterstützung', 'Förderung der Selbstständigkeit'], richtig: 2 },
     // Eingereicht 9.12.2026 früh (Frau Nobbe, Frau Wolff, besetzt). Bemerkung: von 15 bis 18 Uhr.

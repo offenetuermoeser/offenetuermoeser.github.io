@@ -62,5 +62,8 @@ window.RALLYE = {
     { id: 'kreativecke', code: '3D8R', name: 'Kreativecke', kurz: 'Kreativecke', etage: '1. OG', raum: '3/101', typ: 'frage',
       text: 'Du hast ein kreatives Schmuckstück gestaltet. Wie heißt diese Kunsttechnik?',
       antworten: ['Makronen', 'Macrame', 'Mascarpone'], richtig: 1 },
+    // 9.12.2026 (Eric, eilig). Etage nicht genannt: 1. OG geschätzt (Räume x/2xx liegen sonst im 1. OG). Foto statt Frage (Eric).
+    { id: 'knete-herstellen', code: '7VUH', name: 'Knete herstellen', kurz: 'Knete', etage: '1. OG', raum: '2/208', typ: 'foto',
+      text: 'Du hast Knete hergestellt? Dann mach ein Foto davon.' },
   ],
 };
